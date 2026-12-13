@@ -1443,3 +1443,9 @@ body.drag-copy .pghost { border-color: #2e9d5b; background: rgba(46, 157, 91, .1
 :root[data-theme="blueprint"] [data-z="7"] { --bz: var(--z7); }
 :root[data-theme="blueprint"] [data-z="8"] { --bz: var(--z8); }
 .theme-sw-blueprint i:nth-child(1) { background: radial-gradient(rgba(20,33,61,.3) 1px, #ECE7DC 1.2px) 0 0/6px 6px; } .theme-sw-blueprint i:nth-child(2) { background: #14213D; } .theme-sw-blueprint i:nth-child(3) { background: radial-gradient(#F4F0E6 1.2px, #E4572E 1.6px) 0 0/6px 6px; }
+
+/* speakers table: the zone's colour sits beside the zone picker */
+.zone-cell { display: flex; align-items: center; gap: 8px; }
+.zone-cell .sw { width: 14px; height: 14px; flex: none; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.zone-cell select { flex: 1; min-width: 0; }
+:root[data-theme="blueprint"] .zone-cell .sw { border-radius: 0; background: var(--bz) !important; border: 1px solid var(--t-ink); box-shadow: none; }

@@ -798,7 +798,6 @@
   function speakersHtml(v) {
     const sp = C.speakerPlan(v);
     const ro = S.readOnly ? ' disabled' : '';
-    const colorOf = new Map(sp.types.map((t) => [t.key, t.color]));
     const tools = '<div class="toolbar"><div class="tb-left">' + (S.readOnly ? '' : '<button class="btn btn-primary" data-act="add-speakers">' + ICON.plus + 'Add speakers</button><button class="btn btn-quiet" data-act="zones">Edit zones</button>') + '</div></div>';
     if (!sp.groups.length) {
       return tools + '<div class="card spk-empty"><h3>Start with the speakers</h3><p>Pick a speaker type, how many and which zone. The planner adds the amplified controllers L-Acoustics specifies for it, gives them IP addresses and shows how many amps and racks you need.</p>' +
@@ -809,9 +808,12 @@
       const custom = !C.SPEAKER_MAP[g.model];
       const ampOpts = C.driveOptions(g.model).map((a) => '<option value="' + esc(a) + '"' + (a === g.amp ? ' selected' : '') + '>' + esc(a) + (custom ? '' : ' · max ' + C.driveMax(g.model, a)) + '</option>').join('');
       const off = x.linked !== x.need;
+      const zz = v.zones.find((z) => z.id === g.zone);
+      const zc = zz ? zz.color : 8;
       return '<tr data-spk="' + esc(g.id) + '">' +
-        '<td><select class="cell" id="z-' + esc(g.id) + '" data-sf="zone" aria-label="Zone of ' + esc(x.label) + '"' + ro + '>' + zoneOptions(v, g.zone) + '</select></td>' +
-        '<td><div class="spk-name"><span class="sw" style="background:var(--z' + colorOf.get(x.label + '|' + g.amp) + ')"></span><b>' + esc(x.label) + '</b>' + (C.ARRAY_BOTTOM[g.model] ? '<small class="spk-arr">Hang: ' + esc(C.arrayText(g)) + '</small>' : '') + '</div></td>' +
+        // the colour belongs to the group (zone), so it sits by the zone, not by the speaker
+        '<td><div class="zone-cell"><span class="sw" data-z="' + zc + '" style="background:var(--z' + zc + ')" aria-hidden="true"></span><select class="cell" id="z-' + esc(g.id) + '" data-sf="zone" aria-label="Zone of ' + esc(x.label) + '"' + ro + '>' + zoneOptions(v, g.zone) + '</select></div></td>' +
+        '<td><div class="spk-name"><b>' + esc(x.label) + '</b>' + (C.ARRAY_BOTTOM[g.model] ? '<small class="spk-arr">Hang: ' + esc(C.arrayText(g)) + '</small>' : '') + '</div></td>' +
         '<td>' + qtyStepper(g) + '</td>' +
         '<td><select class="cell" id="a-' + esc(g.id) + '" data-sf="amp" aria-label="Amplifier for ' + esc(x.label) + '"' + ro + '>' + ampOpts + '</select></td>' +
         '<td><div class="per"><input class="cell num-in" id="p-' + esc(g.id) + '" type="number" min="1" max="' + (custom ? 64 : x.max) + '" inputmode="numeric" data-sf="per" value="' + x.per + '" aria-label="' + esc(x.label) + ' per amp"' + ro + '>' +
