@@ -32,6 +32,7 @@
     { id: 'navy', name: 'Midnight navy', note: 'Navy night, white ink, orange', fonts: 'Gochi+Hand&family=Gaegu:wght@400;700', tex: 'snow' },
     { id: 'sketch', name: 'Sketchbook', note: 'Graph paper, pencil, tape', fonts: 'Caveat:wght@400;700', tex: 'grid', tape: true },
     { id: 'quiet', name: 'Quiet ink', note: 'Thin lines, lots of white', fonts: 'Gaegu:wght@700&family=Delius', tex: 'none', patterns: true },
+    { id: 'blueprint', name: 'Isometric blueprint', note: 'Technical drawing, navy and orange', fonts: 'IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;600', tex: 'blueprint', blueprint: true },
   ];
   function applyTheme(id) {
     const t = THEMES.find((x) => x.id === id) || THEMES[0];
@@ -1507,7 +1508,7 @@
       bg: g('bg'), ink: g('ink'), paper: g('paper'), mut: g('mut'), lt: g('lt'), rt: g('rt'), rack: g('rack'), row: g('row'), rowink: g('rowink'),
       acc: g('acc'), accink: g('accink'), head: g('head').split(',')[0], body: g('body').split(',')[0], headw: parseInt(g('headw'), 10) || 700,
       sw: parseFloat(g('sw')) || 2.5, rad: parseFloat(g('rad')) || 0,
-      tex: t.tex || 'none', patterns: !!t.patterns, bark: !!t.bark, tape: !!t.tape, halftone: !!t.halftone,
+      tex: t.tex || 'none', patterns: !!t.patterns, bark: !!t.bark, tape: !!t.tape, halftone: !!t.halftone, blueprint: !!t.blueprint,
       fontCss: await embedFonts(t),
     };
   }

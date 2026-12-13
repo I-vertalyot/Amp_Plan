@@ -1510,7 +1510,7 @@
       deckFill: T.paper, deckOp: 1, deckStroke: T.ink, deckInk: T.ink, rack: T.rack, rackStroke: T.ink, rackHead: T.rack === T.ink ? T.rowink : T.mut,
       row: T.row, rowInk: T.rowink, rowStroke: T.rowink, model: T.rowink, free: T.rack === T.ink ? T.rowink : T.mut, legend: T.ink,
       head: T.head + ', cursive', body: T.body + ', cursive', headw: T.headw || 700, sw: T.sw || 2.5, rad: T.rad == null ? 4 : T.rad,
-      wob: true, patterns: !!T.patterns,
+      wob: !T.blueprint, patterns: !!T.patterns, bp: !!T.blueprint,
     } : {
       bg: '#ece6d8', ink: '#1d1f1c', title: '#14213d', sub: '#5b666c', mark1: '#fca311', mark2: '#14213d',
       tagL: '#14213d', tagLInk: '#fff', tagR: '#a0570f', tagRInk: '#fff', lt: '#d3dadd', rt: '#f1dcb8', grid: '#1d1f1c', gridOp: 0.08, mid: '#1d1f1c', midOp: 0.25, frame: '#b9b3a6',
@@ -1544,13 +1544,23 @@
     let defs = '';
     if (P.wob) defs += '<filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>';
     if (P.patterns) PATS.forEach((k, i) => { if (k !== 's') { defs += patDef('zr' + i, k, P.rowInk) + patDef('zl' + i, k, P.legend); } });
-    const zoneFill = (c, where) => (!P.patterns ? ZONE_HEX[c] : PATS[c] === 's' ? (where === 'row' ? P.rowInk : P.legend) : 'url(#z' + (where === 'row' ? 'r' : 'l') + c + ')');
+    const BPZ = ['#14213D', '#E4572E', 'url(#bz2)', 'url(#bz3)', 'url(#bz4)', 'url(#bz5)', 'url(#bz6)', 'url(#bz7)', 'url(#bz8)'];
+    if (P.bp) {
+      const pt = (id, sz, inner) => '<pattern id="' + id + '" width="' + sz + '" height="' + sz + '" patternUnits="userSpaceOnUse"><rect width="' + sz + '" height="' + sz + '" fill="#F4F0E6"/>' + inner + '</pattern>';
+      defs += pt('bz2', 5, '<circle cx="2.5" cy="2.5" r="1.4" fill="#E4572E"/>') + pt('bz3', 5, '<path d="M-1 1 L1 -1 M0 5 L5 0 M4 6 L6 4" stroke="#14213D" stroke-width="1.5"/>') +
+        pt('bz4', 5, '<path d="M-1 4 L1 6 M0 0 L5 5 M4 -1 L6 1" stroke="#E4572E" stroke-width="1.5"/>') + pt('bz5', 5, '<circle cx="2.5" cy="2.5" r="1.3" fill="#14213D"/>') +
+        pt('bz6', 5, '<rect width="1.5" height="5" fill="#14213D"/>') + pt('bz7', 5, '<rect width="5" height="1.5" fill="#E4572E"/>') + pt('bz8', 5, '<path d="M0 0.5 H5 M0.5 0 V5" stroke="#14213D"/>') +
+        '<pattern id="bpL" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#14213D" fill-opacity=".18"/></pattern>' +
+        '<pattern id="bpR" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#E4572E" fill-opacity=".25"/></pattern>';
+    }
+    const zoneFill = (c, where) => (P.bp ? BPZ[c] || BPZ[0] : !P.patterns ? ZONE_HEX[c] : PATS[c] === 's' ? (where === 'row' ? P.rowInk : P.legend) : 'url(#z' + (where === 'row' ? 'r' : 'l') + c + ')');
     // the page's background texture
     const tex = T && T.tex;
     if (tex === 'snow') defs += '<pattern id="tex" width="46" height="52" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.4" fill="' + T.ink + '" fill-opacity=".22"/><circle cx="27" cy="31" r="1" fill="' + T.ink + '" fill-opacity=".16"/><circle cx="38" cy="12" r=".9" fill="' + T.ink + '" fill-opacity=".16"/></pattern>';
     if (tex === 'stipple') defs += '<pattern id="tex" width="11" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="' + T.ink + '" fill-opacity=".08"/></pattern>';
     if (tex === 'grid') defs += '<pattern id="tex" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 0.5 H24 M0.5 0 V24" stroke="#9fb3c8" stroke-opacity=".35"/></pattern>';
     if (tex === 'hatch') defs += '<pattern id="tex" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(10)"><path d="M0.5 0 V7" stroke="' + T.ink + '" stroke-opacity=".06"/></pattern>';
+    if (tex === 'blueprint') defs += '<pattern id="tex" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1" fill="#14213D" fill-opacity=".06"/></pattern>';
     if (tex === 'halftone') defs += '<pattern id="tex" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1" fill="' + T.ink + '" fill-opacity=".05"/></pattern>';
     if (T && T.halftone) defs += '<pattern id="half" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1" fill="' + T.ink + '" fill-opacity=".18"/></pattern>';
     // a box: fill, then (in ink themes) a wobbly hand-drawn outline over it
@@ -1570,12 +1580,13 @@
     // the plan: two halves, grid lines one step apart counted from each outer edge
     let g = '<rect x="0" y="0" width="' + W / 2 + '" height="' + HC + '" fill="' + P.lt + '"/><rect x="' + W / 2 + '" y="0" width="' + W / 2 + '" height="' + HC + '" fill="' + P.rt + '"/>';
     if (T && T.halftone) g += '<rect x="0" y="0" width="' + W / 2 + '" height="' + HC + '" fill="url(#half)"/>';
+    if (P.bp) g += '<rect x="0" y="0" width="' + W / 2 + '" height="' + HC + '" fill="url(#bpL)"/><rect x="' + W / 2 + '" y="0" width="' + W / 2 + '" height="' + HC + '" fill="url(#bpR)"/>';
     let lines = '';
     for (let x = PAD; x < W / 2; x += CW) lines += 'M' + x.toFixed(1) + ' 0V' + HC;
     for (let x = W - PAD; x > W / 2; x -= CW) lines += 'M' + x.toFixed(1) + ' 0V' + HC;
     for (let y = PAD; y < HC; y += CH) lines += 'M0 ' + y.toFixed(1) + 'H' + W;
     g += '<path d="' + lines + '" stroke="' + P.grid + '" stroke-opacity="' + P.gridOp + '" stroke-width="1" fill="none"/>';
-    g += '<line x1="' + W / 2 + '" y1="0" x2="' + W / 2 + '" y2="' + HC + '" stroke="' + P.mid + '" stroke-opacity="' + P.midOp + '" stroke-width="' + (T ? P.sw : 1.5) + '"' + W8 + '/>';
+    g += '<line x1="' + W / 2 + '" y1="0" x2="' + W / 2 + '" y2="' + HC + '" stroke="' + P.mid + '" stroke-opacity="' + P.midOp + '" stroke-width="' + (T ? P.sw : 1.5) + '"' + (P.bp ? ' stroke-dasharray="6 4"' : '') + W8 + '/>';
     g += '<rect x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (HC - 1) + '" fill="none" stroke="' + P.frame + '" stroke-width="' + (T ? P.sw : 1) + '"' + W8 + '/>';
     const deck = (label, y) => box(W / 2 - 60, y, 120, 34, P.deckFill, P.deckStroke, T ? P.sw : 1.5, T ? P.rad : 0, P.deckOp < 1 ? ' fill-opacity="' + P.deckOp + '"' : '') +
       '<text x="' + W / 2 + '" y="' + (y + 23.5) + '" text-anchor="middle" font-family="' + (T ? P.head : SANS) + '" font-size="20" font-weight="700" letter-spacing="7" fill="' + P.deckInk + '">' + label + '</text>';
@@ -1592,7 +1603,7 @@
           '<text x="' + (x + 6 + (w - 26) / 2) + '" y="' + (y + 16) + '" text-anchor="middle" font-family="' + MONO + '" font-size="11.5" font-weight="700" fill="' + P.rowInk + '">' + lab + '</text>' +
           '<text x="' + (x + w - 4) + '" y="' + (y + 15.5) + '" text-anchor="end" font-family="' + MONO + '" font-size="8" fill="' + P.model + '">' + mdl + '</text>';
       }
-      const mark = P.patterns
+      const mark = P.patterns || P.bp
         ? '<rect x="' + (x + 4) + '" y="' + (y + 4.5) + '" width="10" height="15" rx="1.5" fill="' + zoneFill(c, 'row') + '" stroke="' + P.rowInk + '" stroke-width="1.3"/>'
         : '<rect x="' + x + '" y="' + y + '" width="7" height="24" fill="' + ZONE_HEX[c] + '"/>';
       return box(x, y, w, 24, P.row, P.rowStroke, 1.5, Math.max(0, P.rad - 2)) + mark +
@@ -1603,15 +1614,16 @@
       const x = it.side === 'L' ? PAD + it.c * CW : W - PAD - it.c * CW - BW;
       const y = PAD + it.r * CH;
       const h = it.h * 30 - 8; // drawn at 100% inside, then scaled like the page does
-      let r = T ? box(0.5, 0.5, 127, h - 1, P.rack, P.rackStroke, P.sw, P.rad) : '<rect x="0.5" y="0.5" width="127" height="' + (h - 1) + '" rx="3" fill="' + P.rack + '" stroke="' + P.rackStroke + '"/>';
+      let r = P.bp ? '<rect x="6.5" y="6.5" width="127" height="' + (h - 1) + '" fill="#14213D"/>' + box(0.5, 0.5, 127, h - 1, P.rack, P.rackStroke, P.sw, 0) + '<rect x="0.5" y="0.5" width="127" height="18" fill="#14213D"/>' : T ? box(0.5, 0.5, 127, h - 1, P.rack, P.rackStroke, P.sw, P.rad) : '<rect x="0.5" y="0.5" width="127" height="' + (h - 1) + '" rx="3" fill="' + P.rack + '" stroke="' + P.rackStroke + '"/>';
       if (T && T.bark) r += '<path d="M3 4 V' + (h - 4) + ' M125 4 V' + (h - 4) + '" stroke="' + P.ink + '" stroke-width="4" stroke-dasharray="9 6"/>';
       if (T && T.tape) r += '<rect x="41" y="-8" width="46" height="14" fill="#e8dfbf" fill-opacity=".85" transform="rotate(-4 64 -1)"/>';
       const name = it.rack ? it.rack.name : (it.dev.name || modelOf(it.dev.model).label);
       const sub = it.rack ? it.rack.type || (rackModel(v, it.rack) || '') : modelOf(it.dev.model).label;
       // racks show only their type (the rack's name is left out); single amps show their name
       const hf = T ? P.body : MONO;
-      if (!it.rack) r += '<text x="64" y="14" text-anchor="middle" font-family="' + hf + '" font-size="' + (T ? 11 : 9) + '" font-weight="700" letter-spacing="0.6" fill="' + (T ? P.rackHead : '#c9cdd0') + '">' + e(name.toUpperCase().slice(0, 18)) + '</text>';
-      else r += '<text x="64" y="14" text-anchor="middle" font-family="' + hf + '" font-size="' + (T ? 10 : 8) + '" letter-spacing="0.5" fill="' + P.rackHead + '">' + e(String(sub || 'Rack').slice(0, 22)) + '</text>';
+      const hc = P.bp ? '#F4F0E6' : null;
+      if (!it.rack) r += '<text x="64" y="14" text-anchor="middle" font-family="' + hf + '" font-size="' + (T ? 11 : 9) + '" font-weight="700" letter-spacing="0.6" fill="' + (hc || (T ? P.rackHead : '#c9cdd0')) + '">' + e(name.toUpperCase().slice(0, 18)) + '</text>';
+      else r += '<text x="64" y="14" text-anchor="middle" font-family="' + hf + '" font-size="' + (T ? 10 : 8) + '" letter-spacing="0.5" fill="' + (hc || P.rackHead) + '">' + e(String(sub || 'Rack').slice(0, 22)) + '</text>';
       if (it.rack) {
         rackSlots(v, it.rack).forEach((d, k) => {
           const sy = 20 + k * 27;

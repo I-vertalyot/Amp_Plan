@@ -1412,3 +1412,34 @@ body.drag-copy .pghost { border-color: #2e9d5b; background: rgba(46, 157, 91, .1
 
 /* the plan has no scrolling of its own: it grows with its racks and the page scrolls */
 .pcanvas { overflow: hidden !important; height: auto; }
+
+/* ---- Isometric blueprint: a technical drawing. Cream paper, navy lines, one orange accent;
+   straight lines (no wobble), square corners, racks with a solid offset shadow, mono labels. */
+:root[data-theme="blueprint"] { --t-bg:#ECE7DC; --t-ink:#14213D; --t-paper:#F4F0E6; --t-mut:#4A5468; --t-lt:#DFE1E1; --t-rt:#F1DFCF; --t-rack:#F4F0E6; --t-row:#F4F0E6; --t-rowink:#14213D; --t-acc:#14213D; --t-accink:#F4F0E6; --t-or:#E4572E;
+  --t-head:'IBM Plex Sans Condensed',sans-serif; --t-body:'IBM Plex Mono',monospace; --t-headw:600; --t-sw:1.25px; --t-rad:0px;
+  --t-tex: radial-gradient(rgba(20,33,61,.06) 1px, transparent 1.2px); --t-texsize: 7px 7px; }
+:root[data-skin="retro"][data-theme="blueprint"] body { font-size: 15px; }
+:root[data-skin="retro"][data-theme="blueprint"] :is(.btn, .btn-mini, .tab, .card, .summary, .modal, .prack-box, .venue-item, .export-opt, .theme-opt, .pside-tag)::after { filter: none; }
+:root[data-skin="retro"][data-theme="blueprint"] :is(.btn, .btn-mini, .tab, .pside-tag, .pdeck) { font-family: var(--t-body); letter-spacing: .04em; }
+:root[data-skin="retro"][data-theme="blueprint"] :is(.pside-tag, .pdeck) { letter-spacing: .3em; }
+:root[data-skin="retro"][data-theme="blueprint"] .tab[aria-selected="true"] .count, :root[data-skin="retro"][data-theme="blueprint"] .brand-name { color: var(--t-or) !important; }
+:root[data-skin="retro"][data-theme="blueprint"] .ptint-L { background-image: radial-gradient(rgba(20,33,61,.18) 1px, transparent 1.2px) !important; background-size: 16px 16px !important; border-right: 1px dashed var(--t-ink) !important; }
+:root[data-skin="retro"][data-theme="blueprint"] .ptint-R { background-image: radial-gradient(rgba(228,87,46,.22) 1px, transparent 1.2px) !important; background-size: 16px 16px !important; }
+:root[data-skin="retro"][data-theme="blueprint"] .pcanvas { border-width: 1.25px !important; }
+:root[data-skin="retro"][data-theme="blueprint"] .pcanvas .prack-box { box-shadow: 6px 6px 0 var(--t-ink) !important; padding-top: 0 !important; }
+:root[data-skin="retro"][data-theme="blueprint"] .pcanvas .prack-name { background: var(--t-ink); margin: 0 -4px 2px; padding: 4px 6px; }
+:root[data-skin="retro"][data-theme="blueprint"] .pcanvas .prack-name small, :root[data-skin="retro"][data-theme="blueprint"] .pcanvas .prack-name span { color: var(--t-paper) !important; font-family: var(--t-body); letter-spacing: .08em; }
+:root[data-skin="retro"][data-theme="blueprint"] .plan .pcanvas .pslot[data-dev] { border: 1px solid var(--t-ink) !important; font-family: var(--t-body); font-size: 11.5px; font-weight: 600; letter-spacing: -.01em; }
+:root[data-skin="retro"][data-theme="blueprint"] .pcanvas .pslot .ps-z { display: block; width: 11px; height: 15px; flex: none; margin-left: 4px; border: 1px solid var(--t-ink); background: var(--bz); background-size: var(--bzs, auto); }
+:root[data-skin="retro"][data-theme="blueprint"] .plan-legend .sw[data-z] { background: var(--bz) !important; background-size: var(--bzs, auto) !important; border: 1px solid var(--t-ink); }
+/* zones in two inks: navy, orange, orange dots, navy stripes, then more navy patterns */
+:root[data-theme="blueprint"] [data-z="0"] { --bz: #14213D; }
+:root[data-theme="blueprint"] [data-z="1"] { --bz: #E4572E; }
+:root[data-theme="blueprint"] [data-z="2"] { --bz: radial-gradient(#E4572E 1.4px, #F4F0E6 1.7px); --bzs: 5px 5px; }
+:root[data-theme="blueprint"] [data-z="3"] { --bz: repeating-linear-gradient(45deg, #14213D 0 1.5px, #F4F0E6 1.5px 4.5px); }
+:root[data-theme="blueprint"] [data-z="4"] { --bz: repeating-linear-gradient(-45deg, #E4572E 0 1.5px, #F4F0E6 1.5px 4.5px); }
+:root[data-theme="blueprint"] [data-z="5"] { --bz: radial-gradient(#14213D 1.3px, #F4F0E6 1.6px); --bzs: 5px 5px; }
+:root[data-theme="blueprint"] [data-z="6"] { --bz: repeating-linear-gradient(90deg, #14213D 0 1.5px, #F4F0E6 1.5px 4.5px); }
+:root[data-theme="blueprint"] [data-z="7"] { --bz: repeating-linear-gradient(0deg, #E4572E 0 1.5px, #F4F0E6 1.5px 4.5px); }
+:root[data-theme="blueprint"] [data-z="8"] { --bz: linear-gradient(#14213D 1px, transparent 1px), linear-gradient(90deg, #14213D 1px, #F4F0E6 1px); --bzs: 5px 5px; }
+.theme-sw-blueprint i:nth-child(1) { background: radial-gradient(rgba(20,33,61,.3) 1px, #ECE7DC 1.2px) 0 0/6px 6px; } .theme-sw-blueprint i:nth-child(2) { background: #14213D; } .theme-sw-blueprint i:nth-child(3) { background: radial-gradient(#F4F0E6 1.2px, #E4572E 1.6px) 0 0/6px 6px; }
