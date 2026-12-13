@@ -22,16 +22,6 @@
   // ink-illustration themes on top of it, picked from the ⋮ menu (styles under [data-theme="…"])
   const THEMES = [
     { id: 'classic', name: 'Classic', note: 'The beige office look', fonts: '' },
-    { id: 'snow', name: 'Snowfall night', note: 'White ink on black, falling snow', fonts: 'Gaegu:wght@400;700', tex: 'snow', patterns: true },
-    { id: 'paper', name: 'Paper and ink', note: 'Black ink on paper, stipple', fonts: 'Patrick+Hand', tex: 'stipple', patterns: true },
-    { id: 'woodcut', name: 'Woodcut', note: 'Heavy black lines, cream type', fonts: 'Cabin+Sketch:wght@700&family=Courier+Prime:wght@400;700', tex: 'hatch', patterns: true },
-    { id: 'birch', name: 'Birch bark', note: 'Racks edged like tree trunks', fonts: 'Kalam:wght@400;700', tex: 'stipple', patterns: true, bark: true },
-    { id: 'knit', name: 'Knit beanie', note: 'Chunky rounded outlines', fonts: 'Short+Stack', tex: 'stipple' },
-    { id: 'comic', name: 'Comic panels', note: 'Thick panels, halftone dots', fonts: 'Bangers&family=Comic+Neue:wght@400;700', tex: 'halftone', halftone: true },
-    { id: 'orange', name: 'Ink and orange', note: 'Black and white with orange', fonts: 'Architects+Daughter', tex: 'stipple' },
-    { id: 'navy', name: 'Midnight navy', note: 'Navy night, white ink, orange', fonts: 'Gochi+Hand&family=Gaegu:wght@400;700', tex: 'snow' },
-    { id: 'sketch', name: 'Sketchbook', note: 'Graph paper, pencil, tape', fonts: 'Caveat:wght@400;700', tex: 'grid', tape: true },
-    { id: 'quiet', name: 'Quiet ink', note: 'Thin lines, lots of white', fonts: 'Gaegu:wght@700&family=Delius', tex: 'none', patterns: true },
     { id: 'blueprint', name: 'Isometric blueprint', note: 'Technical drawing, navy and orange', fonts: 'IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;600', tex: 'blueprint', blueprint: true },
   ];
   function applyTheme(id) {
@@ -49,6 +39,7 @@
     }
     return t;
   }
+  if (!THEMES.some((x) => x.id === prefs.theme)) prefs.theme = 'classic'; // a theme that was taken out
   applyTheme(prefs.theme);
   prefs.cols = Object.assign({}, DEFAULT_COLS, prefs.cols || {});
   const savePrefs = () => lsSet(LS_PREFS, JSON.stringify(prefs));
