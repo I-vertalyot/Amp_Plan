@@ -1451,16 +1451,16 @@ body.drag-copy .pghost { border-color: #2e9d5b; background: rgba(46, 157, 91, .1
 :root[data-skin="retro"][data-theme="blueprint"] .plan .pcanvas .pslot[data-dev] { border: 1px solid var(--t-ink) !important; font-family: var(--t-body); font-size: 11.5px; font-weight: 600; letter-spacing: -.01em; }
 :root[data-skin="retro"][data-theme="blueprint"] .pcanvas .pslot .ps-z { display: block; width: 11px; height: 15px; flex: none; margin-left: 4px; border: 1px solid var(--t-ink); background: var(--bz); background-size: var(--bzs, auto); }
 :root[data-skin="retro"][data-theme="blueprint"] .plan-legend .sw[data-z] { background: var(--bz) !important; background-size: var(--bzs, auto) !important; border: 1px solid var(--t-ink); }
-/* zones in two inks: navy, orange, orange dots, navy stripes, then more navy patterns */
-:root[data-theme="blueprint"] [data-z="0"] { --bz: #14213D; }
-:root[data-theme="blueprint"] [data-z="1"] { --bz: #E4572E; }
-:root[data-theme="blueprint"] [data-z="2"] { --bz: radial-gradient(#E4572E 1.4px, #F4F0E6 1.7px); --bzs: 5px 5px; }
-:root[data-theme="blueprint"] [data-z="3"] { --bz: repeating-linear-gradient(45deg, #14213D 0 1.5px, #F4F0E6 1.5px 4.5px); }
-:root[data-theme="blueprint"] [data-z="4"] { --bz: repeating-linear-gradient(-45deg, #E4572E 0 1.5px, #F4F0E6 1.5px 4.5px); }
-:root[data-theme="blueprint"] [data-z="5"] { --bz: radial-gradient(#14213D 1.3px, #F4F0E6 1.6px); --bzs: 5px 5px; }
-:root[data-theme="blueprint"] [data-z="6"] { --bz: repeating-linear-gradient(90deg, #14213D 0 1.5px, #F4F0E6 1.5px 4.5px); }
-:root[data-theme="blueprint"] [data-z="7"] { --bz: repeating-linear-gradient(0deg, #E4572E 0 1.5px, #F4F0E6 1.5px 4.5px); }
-:root[data-theme="blueprint"] [data-z="8"] { --bz: linear-gradient(#14213D 1px, transparent 1px), linear-gradient(90deg, #14213D 1px, #F4F0E6 1px); --bzs: 5px 5px; }
+/* zones: each group in its own zone colour (as in the classic look) */
+:root[data-theme="blueprint"] [data-z="0"] { --bz: var(--z0); }
+:root[data-theme="blueprint"] [data-z="1"] { --bz: var(--z1); }
+:root[data-theme="blueprint"] [data-z="2"] { --bz: var(--z2); }
+:root[data-theme="blueprint"] [data-z="3"] { --bz: var(--z3); }
+:root[data-theme="blueprint"] [data-z="4"] { --bz: var(--z4); }
+:root[data-theme="blueprint"] [data-z="5"] { --bz: var(--z5); }
+:root[data-theme="blueprint"] [data-z="6"] { --bz: var(--z6); }
+:root[data-theme="blueprint"] [data-z="7"] { --bz: var(--z7); }
+:root[data-theme="blueprint"] [data-z="8"] { --bz: var(--z8); }
 .theme-sw-blueprint i:nth-child(1) { background: radial-gradient(rgba(20,33,61,.3) 1px, #ECE7DC 1.2px) 0 0/6px 6px; } .theme-sw-blueprint i:nth-child(2) { background: #14213D; } .theme-sw-blueprint i:nth-child(3) { background: radial-gradient(#F4F0E6 1.2px, #E4572E 1.6px) 0 0/6px 6px; }
 
 </style>
@@ -3050,7 +3050,7 @@ body.drag-copy .pghost { border-color: #2e9d5b; background: rgba(46, 157, 91, .1
         '<pattern id="bpL" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#14213D" fill-opacity=".18"/></pattern>' +
         '<pattern id="bpR" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#E4572E" fill-opacity=".25"/></pattern>';
     }
-    const zoneFill = (c, where) => (P.bp ? BPZ[c] || BPZ[0] : !P.patterns ? ZONE_HEX[c] : PATS[c] === 's' ? (where === 'row' ? P.rowInk : P.legend) : 'url(#z' + (where === 'row' ? 'r' : 'l') + c + ')');
+    const zoneFill = (c, where) => (P.bp ? ZONE_HEX[c] || ZONE_HEX[8] : !P.patterns ? ZONE_HEX[c] : PATS[c] === 's' ? (where === 'row' ? P.rowInk : P.legend) : 'url(#z' + (where === 'row' ? 'r' : 'l') + c + ')');
     // the page's background texture
     const tex = T && T.tex;
     if (tex === 'snow') defs += '<pattern id="tex" width="46" height="52" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.4" fill="' + T.ink + '" fill-opacity=".22"/><circle cx="27" cy="31" r="1" fill="' + T.ink + '" fill-opacity=".16"/><circle cx="38" cy="12" r=".9" fill="' + T.ink + '" fill-opacity=".16"/></pattern>';

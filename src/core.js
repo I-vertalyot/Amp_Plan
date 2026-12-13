@@ -1553,7 +1553,7 @@
         '<pattern id="bpL" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#14213D" fill-opacity=".18"/></pattern>' +
         '<pattern id="bpR" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#E4572E" fill-opacity=".25"/></pattern>';
     }
-    const zoneFill = (c, where) => (P.bp ? BPZ[c] || BPZ[0] : !P.patterns ? ZONE_HEX[c] : PATS[c] === 's' ? (where === 'row' ? P.rowInk : P.legend) : 'url(#z' + (where === 'row' ? 'r' : 'l') + c + ')');
+    const zoneFill = (c, where) => (P.bp ? ZONE_HEX[c] || ZONE_HEX[8] : !P.patterns ? ZONE_HEX[c] : PATS[c] === 's' ? (where === 'row' ? P.rowInk : P.legend) : 'url(#z' + (where === 'row' ? 'r' : 'l') + c + ')');
     // the page's background texture
     const tex = T && T.tex;
     if (tex === 'snow') defs += '<pattern id="tex" width="46" height="52" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.4" fill="' + T.ink + '" fill-opacity=".22"/><circle cx="27" cy="31" r="1" fill="' + T.ink + '" fill-opacity=".16"/><circle cx="38" cy="12" r=".9" fill="' + T.ink + '" fill-opacity=".16"/></pattern>';
