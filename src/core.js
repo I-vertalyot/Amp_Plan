@@ -1616,7 +1616,7 @@
       let r = P.bp ? '<rect x="6.5" y="6.5" width="127" height="' + (h - 1) + '" fill="#14213D"/>' + box(0.5, 0.5, 127, h - 1, P.rack, P.rackStroke, P.sw, 0) + '<rect x="0.5" y="0.5" width="127" height="18" fill="#14213D"/>' : T ? box(0.5, 0.5, 127, h - 1, P.rack, P.rackStroke, P.sw, P.rad) : '<rect x="0.5" y="0.5" width="127" height="' + (h - 1) + '" rx="3" fill="' + P.rack + '" stroke="' + P.rackStroke + '"/>';
       if (T && T.bark) r += '<path d="M3 4 V' + (h - 4) + ' M125 4 V' + (h - 4) + '" stroke="' + P.ink + '" stroke-width="4" stroke-dasharray="9 6"/>';
       if (T && T.tape) r += '<rect x="41" y="-8" width="46" height="14" fill="#e8dfbf" fill-opacity=".85" transform="rotate(-4 64 -1)"/>';
-      const name = it.rack ? it.rack.name : (it.dev.name || modelOf(it.dev.model).label);
+      const name = it.rack ? it.rack.name : modelOf(it.dev.model).label; // a single amp is titled by its amp type
       const sub = it.rack ? it.rack.type || (rackModel(v, it.rack) || '') : modelOf(it.dev.model).label;
       // racks show only their type (the rack's name is left out); single amps show their name
       const hf = T ? P.body : MONO;

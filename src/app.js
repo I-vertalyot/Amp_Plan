@@ -1029,7 +1029,7 @@
     const L = layoutOf();
     if (L === 'lanes' || L === 'ipgrid') return '<div class="prack psingle plane"' + singleAttrs(d) + '>' + singleDel(d) + '<div class="prack-name is-static"><span>Single</span><small>' + esc(m) + '</small></div><div class="plane-slots">' + ampChip(v, a, d, '') + '</div></div>';
     if (L === 'fronts' || L === 'night') return '<div class="prack psingle ' + (L === 'fronts' ? 'pfr-single' : 'pnr-single') + '"' + singleAttrs(d) + '>' + singleDel(d) + '<div class="prack-name is-static"><span>' + esc((d.name || m).slice(0, 22)) + '</span><small>single</small></div>' + ampChip(v, a, d, '') + '</div>';
-    return '<div class="prack psingle"' + singleAttrs(d) + '>' + singleDel(d) + '<div class="prack-box" style="--n:1"><div class="prack-name is-static" title="' + esc(m) + '"><span>' + esc((d.name || m).slice(0, 18)) + '</span><small>' + esc(m) + '</small></div>' + ampChip(v, a, d, '') + '</div></div>';
+    return '<div class="prack psingle"' + singleAttrs(d) + '>' + singleDel(d) + '<div class="prack-box" style="--n:1"><div class="prack-name is-static" title="' + esc(d.name || m) + '"><span>' + esc(m) + '</span><small>' + esc(m) + '</small></div>' + ampChip(v, a, d, '') + '</div></div>';
   }
   function planHtml(v, a) {
     const ro = S.readOnly;
