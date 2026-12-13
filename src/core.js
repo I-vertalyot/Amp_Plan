@@ -1514,7 +1514,7 @@
     } : {
       bg: '#ece6d8', ink: '#1d1f1c', title: '#14213d', sub: '#5b666c', mark1: '#fca311', mark2: '#14213d',
       tagL: '#14213d', tagLInk: '#fff', tagR: '#a0570f', tagRInk: '#fff', lt: '#d3dadd', rt: '#f1dcb8', grid: '#1d1f1c', gridOp: 0.08, mid: '#1d1f1c', midOp: 0.25, frame: '#b9b3a6',
-      deckFill: '#f4efe4', deckOp: 0.75, deckStroke: '#a8a294', deckInk: '#9a958a', rack: '#1b1d1f', rackStroke: '#000', rackHead: '#8a8f93',
+      deckFill: '#f4efe4', deckOp: 0.75, deckStroke: '#a8a294', deckInk: '#9a958a', rack: '#1f2622', rackStroke: '#000', rackHead: '#9fb0a6',
       row: '#26292c', rowInk: '#eeeeee', rowStroke: null, model: '#888888', free: '#6f7579', legend: '#1d1f1c',
       head: SANS, body: MONO, headw: 700, sw: 1, rad: 3, wob: false, patterns: false,
     };
@@ -1598,10 +1598,9 @@
       const lab = e(slotLabel(v, d, info).slice(0, 14));
       const mdl = e(String(modelOf(d.model).label).replace(/^LA/, ''));
       if (!T) {
-        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="24" rx="2" fill="' + P.row + '"/>' +
-          '<rect x="' + x + '" y="' + y + '" width="6" height="24" fill="' + ZONE_HEX[c] + '"/>' +
-          '<text x="' + (x + 6 + (w - 26) / 2) + '" y="' + (y + 16) + '" text-anchor="middle" font-family="' + MONO + '" font-size="11.5" font-weight="700" fill="' + P.rowInk + '">' + lab + '</text>' +
-          '<text x="' + (x + w - 4) + '" y="' + (y + 15.5) + '" text-anchor="end" font-family="' + MONO + '" font-size="8" fill="' + P.model + '">' + mdl + '</text>';
+        // classic: a solid block in the zone colour, white bold label (dark on yellow)
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="24" rx="3" fill="' + ZONE_HEX[c] + '"/>' +
+          '<text x="' + (x + w / 2) + '" y="' + (y + 16.5) + '" text-anchor="middle" font-family="' + SANS + '" font-size="12" font-weight="700" fill="' + (c === 3 ? '#0b0b0b' : '#ffffff') + '">' + lab + '</text>';
       }
       const mark = P.patterns || P.bp
         ? '<rect x="' + (x + 4) + '" y="' + (y + 4.5) + '" width="10" height="15" rx="1.5" fill="' + zoneFill(c, 'row') + '" stroke="' + P.rowInk + '" stroke-width="1.3"/>'
